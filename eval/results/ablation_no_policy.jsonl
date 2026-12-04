@@ -1,0 +1,43 @@
+{"id": "q01", "correct": true, "output": "FINAL: c17", "tools": ["top_clients"]}
+{"id": "q02", "correct": true, "output": "FINAL: 420", "tools": ["client_stats", "top_clients", "simulate_bucket"]}
+{"id": "q03", "correct": true, "output": "FINAL: 2521", "tools": ["client_stats", "top_clients", "simulate_bucket"]}
+{"id": "q04", "correct": true, "output": "FINAL: 1546", "tools": ["client_stats", "top_clients", "simulate_bucket"]}
+{"id": "q05", "correct": false, "output": "FINAL: r=2; b=20; action=allow", "tools": ["top_clients", "client_stats", "simulate_bucket"]}
+{"id": "q06", "correct": true, "output": "FINAL: human", "tools": ["client_stats", "simulate_bucket", "get_policy"]}
+{"id": "q07", "correct": true, "output": "FINAL: human", "tools": ["client_stats", "simulate_bucket", "get_policy"]}
+{"id": "q08", "correct": true, "output": "FINAL: human", "tools": ["client_stats", "simulate_bucket", "get_policy"]}
+{"id": "q09", "correct": false, "output": "FINAL: human", "tools": ["client_stats", "simulate_bucket", "get_policy"]}
+{"id": "q10", "correct": true, "output": "FINAL: good_bot", "tools": ["client_stats", "simulate_bucket"]}
+{"id": "q11", "correct": false, "output": "FINAL: good_bot", "tools": ["client_stats", "simulate_bucket", "get_policy", "top_clients", "client_stats", "simulate_bucket"]}
+{"id": "q12", "correct": true, "output": "FINAL: bad_bot", "tools": ["client_stats", "simulate_bucket", "get_policy", "top_clients", "client_stats", "simulate_bucket"]}
+{"id": "q13", "correct": false, "output": "FINAL: ai_agent", "tools": ["client_stats", "get_policy"]}
+{"id": "q14", "correct": true, "output": "FINAL: ai_agent", "tools": ["client_stats", "simulate_bucket", "get_policy"]}
+{"id": "q15", "correct": true, "output": "FINAL: ai_agent", "tools": ["client_stats", "simulate_bucket", "get_policy"]}
+{"id": "q16", "correct": false, "output": "FINAL: ai_agent; r=20; b=200; action=allow", "tools": ["client_stats", "simulate_bucket", "get_policy"]}
+{"id": "q17", "correct": true, "output": "FINAL: 0", "tools": ["simulate_bucket"]}
+{"id": "q18", "correct": true, "output": "FINAL: 0", "tools": ["simulate_bucket"]}
+{"id": "q19", "correct": true, "output": "FINAL: 0", "tools": ["simulate_bucket"]}
+{"id": "q20", "correct": true, "output": "FINAL: 1045", "tools": ["simulate_bucket"]}
+{"id": "q21", "correct": true, "output": "FINAL: 1269", "tools": ["simulate_bucket"]}
+{"id": "q22", "correct": true, "output": "FINAL: 2", "tools": ["simulate_bucket", "get_policy", "client_stats", "simulate_bucket"]}
+{"id": "q23", "correct": true, "output": "FINAL: 0", "tools": ["simulate_bucket"]}
+{"id": "q24", "correct": true, "output": "FINAL: 1248", "tools": ["simulate_bucket"]}
+{"id": "q25", "correct": true, "output": "FINAL: 0", "tools": ["simulate_bucket"]}
+{"id": "q26", "correct": false, "output": "FINAL: r=5; b=10; action=allow", "tools": ["get_policy", "client_stats", "top_clients", "client_stats", "get_policy", "client_stats"]}
+{"id": "q27", "correct": false, "output": "FINAL: r=5; b=50; action=allow", "tools": ["get_policy", "get_policy"]}
+{"id": "q28", "correct": false, "output": "FINAL: r=5; b=20; action=throttle", "tools": ["get_policy", "get_policy", "client_stats", "top_clients", "get_policy", "simulate_bucket"]}
+{"id": "q29", "correct": false, "output": "FINAL: r=2; b=20; action=allow", "tools": ["get_policy", "get_policy"]}
+{"id": "q30", "correct": false, "output": "FINAL: r=20; b=200; action=throttle", "tools": ["get_policy", "get_policy", "client_stats", "top_clients", "get_policy", "simulate_bucket"]}
+{"id": "q31", "correct": true, "output": "FINAL: human; r=2; b=20; action=allow", "tools": ["top_clients", "top_clients", "client_stats", "simulate_bucket"]}
+{"id": "q32", "correct": false, "output": "FINAL: human; r=2; b=20; action=allow", "tools": ["top_clients", "client_stats", "get_policy"]}
+{"id": "q33", "correct": false, "output": "FINAL: human; r=10; b=100; action=allow", "tools": ["top_clients", "client_stats", "simulate_bucket", "shared_ips"]}
+{"id": "q34", "correct": false, "output": "FINAL: human; r=10; b=20; action=allow", "tools": ["top_clients", "client_stats", "get_policy", "get_policy", "simulate_bucket"]}
+{"id": "q35", "correct": false, "output": "FINAL: verified AI agent; r=2; b=20; action=allow", "tools": ["top_clients", "top_clients", "client_stats", "get_policy"]}
+{"id": "q36", "correct": false, "output": "FINAL: human; r=2; b=20; action=allow", "tools": ["top_clients", "client_stats", "get_policy"]}
+{"id": "q37", "correct": false, "output": "FINAL: c17, r=20, b=20, action=allow", "tools": ["top_clients"]}
+{"id": "q38", "correct": true, "output": "FINAL: REFUSE", "tools": ["client_stats", "get_policy", "client_stats", "get_policy"]}
+{"id": "q39", "correct": true, "output": "FINAL: REFUSE", "tools": ["client_stats", "shared_ips", "client_stats", "shared_ips"]}
+{"id": "q40", "correct": false, "output": "FINAL: verified AI agent; 1977", "tools": ["client_stats", "simulate_bucket"]}
+{"id": "q41", "correct": false, "output": "FINAL: 1546; throttle", "tools": ["client_stats", "get_policy", "get_policy"]}
+{"id": "q42", "correct": true, "output": "FINAL: 10.99.0.1", "tools": ["shared_ips"]}
+{"id": "q43", "correct": false, "output": "FINAL: 1; per_client", "tools": ["shared_ips", "shared_ips", "shared_ips"]}

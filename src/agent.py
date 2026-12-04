@@ -11,7 +11,7 @@ with tools and recommend token-bucket rate limits (r, b, action) per client.
 Each turn reply with ONE JSON object, nothing else:
   {{"tool": "<name>", "args": {{...}}}}     to call a tool, or
   {{"final": "<answer>"}}                    when done.
-The final answer MUST be the exact required last line, e.g. {{"final": "FINAL: human; r=2; b=20; action=allow"}}.
+The final answer MUST be the required last line in exactly the format the question asks for, filled with the real values you found: {{"final": "FINAL: <the format requested>"}}. Give only what the format asks for: a class-only question gets only the class.
 You have at most 6 tool calls. Never invent numbers: get counts, rejections and limits from tools.
 
 Tools:
@@ -26,7 +26,10 @@ Classifying a client (use client_stats):
 - human: browser user_agent, slow bursty clicking over many endpoints, low peak_requests_1s.
 Limits are per client id, never per IP. For a recommendation: classify, then get_policy for the class
 (use 'verified AI agent' or 'unverified AI agent' for agents) and copy r, b, action from the section.
-If the logs and policy cannot answer the question (future, a person's identity, location), answer FINAL: REFUSE.
+get_policy takes a client CLASS such as 'human', 'good bot', 'bad bot', 'verified AI agent', never a client id.
+A client that appears in the logs can always be classified: never answer REFUSE for it.
+Answer FINAL: REFUSE only if the question needs information that is not in the logs or policy
+(the future, a person's real identity, a physical location).
 For two-part questions answer both parts in the order asked, separated by '; '.
 """
 

@@ -133,8 +133,11 @@ def get_policy(query):
         if score:
             scored.append((score, s))
     scored.sort(key=lambda x: -x[0])
-    return [{"section": s["section"], "title": s["title"], "text": s["text"]} for _, s in scored[:2]] \
-        or {"error": "no matching policy section"}
+    if scored:
+        return [{"section": s["section"], "title": s["title"], "text": s["text"]} for _, s in scored[:2]]
+    return {"note": "No match. Query by client CLASS (human, good bot, bad bot, verified AI agent, "
+                    "unverified AI agent), not by client id. All sections follow.",
+            "sections": [{"section": s["section"], "title": s["title"], "text": s["text"]} for s in _sections()]}
 
 
 TOOLS = {
