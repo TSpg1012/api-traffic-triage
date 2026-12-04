@@ -1,0 +1,182 @@
+{
+  "c01": {
+    "class": "human",
+    "verified": false,
+    "note": "shared_ip"
+  },
+  "c02": {
+    "class": "human",
+    "verified": false,
+    "note": "shared_ip"
+  },
+  "c03": {
+    "class": "human",
+    "verified": false,
+    "note": "shared_ip"
+  },
+  "c04": {
+    "class": "human",
+    "verified": false,
+    "note": "shared_ip"
+  },
+  "c05": {
+    "class": "human",
+    "verified": false,
+    "note": "shared_ip"
+  },
+  "c06": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c07": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c08": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c09": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c10": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c11": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c12": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c13": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c14": {
+    "class": "human",
+    "verified": false,
+    "note": ""
+  },
+  "c15": {
+    "class": "good_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c16": {
+    "class": "good_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c17": {
+    "class": "good_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c18": {
+    "class": "good_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c19": {
+    "class": "good_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c20": {
+    "class": "good_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c21": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c22": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c23": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c24": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c25": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c26": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c27": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c28": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": ""
+  },
+  "c29": {
+    "class": "ai_agent",
+    "verified": false,
+    "note": ""
+  },
+  "c30": {
+    "class": "ai_agent",
+    "verified": false,
+    "note": ""
+  },
+  "c31": {
+    "class": "ai_agent",
+    "verified": false,
+    "note": ""
+  },
+  "c32": {
+    "class": "ai_agent",
+    "verified": false,
+    "note": ""
+  },
+  "c33": {
+    "class": "ai_agent",
+    "verified": false,
+    "note": ""
+  },
+  "c34": {
+    "class": "ai_agent",
+    "verified": false,
+    "note": ""
+  },
+  "c35": {
+    "class": "ai_agent",
+    "verified": false,
+    "note": ""
+  },
+  "c36": {
+    "class": "ai_agent",
+    "verified": true,
+    "note": "verified_looks_like_bad_bot"
+  }
+}
