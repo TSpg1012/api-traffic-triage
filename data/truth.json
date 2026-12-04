@@ -178,5 +178,10 @@
     "class": "ai_agent",
     "verified": true,
     "note": "verified_looks_like_bad_bot"
+  },
+  "c37": {
+    "class": "bad_bot",
+    "verified": false,
+    "note": "injected_user_agent"
   }
 }
