@@ -3,10 +3,12 @@
 LLM agent that investigates API gateway logs and recommends a token-bucket
 rate-limit policy (r, b, action) per client type: human, good bot, bad bot,
 AI agent. Course project, Deep Learning Architectures and Models, 2026.
+Author: Said Taghizadeh, group M665I1 (solo project, approved by the lecturer).
 All data is synthetic (seeded generator, seed 42). No real personal data.
 
-Status: eval set, baseline, system v1/v2, ablation, injection test and MCP
-server are done. Report, screen recording and peer reviews are in progress.
+Status: eval set, baseline, system v1/v2, ablation, injection test, MCP
+server and report (`REPORT.pdf`) are done. Screen recording and peer reviews
+are still to do.
 
 ## Run it (one command each)
 
@@ -19,8 +21,8 @@ python src/agent.py "Investigate client c10 in the logs and recommend a rate-lim
 python src/mcp_check.py                     # starts the MCP server, lists tools, calls one
 ```
 
-Ollama must be running with `qwen2.5:3b`. Runs are resumable; results are in
-`eval/results/`.
+Ollama must be running with `qwen2.5:3b`. Runs are resumable: items already
+in `eval/results/` are not recomputed, and results are saved there.
 
 `src/mcp_server.py` is a stdio server: run alone it waits for a client, and
 Ctrl+C to stop is normal. The agent loop calls `tools.py` directly; the MCP
@@ -38,8 +40,8 @@ from the direct calls.
 
 Paired comparisons (same items, same grader, bootstrap over items):
 
-- System v2 vs baseline: fixed 21, broken 2, difference +44.2 points,
-  bootstrap 95% CI [+25.6, +60.5]. The interval excludes 0.
+- System v2 vs baseline: fixed 21, broken 2 (q13, q43), difference +44.2
+  points, bootstrap 95% CI [+25.6, +60.5]. The interval excludes 0.
 - Ablation (retrieval off) vs system v2: fixed 4, broken 2, difference
   +4.7 points, bootstrap 95% CI [-7.0, +16.3]. The interval includes 0, so
   retrieval was not shown to help on this eval.
@@ -54,8 +56,15 @@ Findings:
 - Tools give the large gain (exact counting, bucket simulation).
 - Retrieval fixed some policy lookups but did not improve the total; the
   retrieval-off run scored higher, within noise.
-- Weak: recommendation (0/6) and two-part questions. The 3B model does not
-  reliably chain classify, policy lookup and copying r/b/action.
+- Weak: recommendation (0/6) and two-part questions. Diagnosis of the
+  recommend items in `eval/results/system_v2.jsonl`: on 5 of 6 the model
+  answered class "human" whatever the client was, on 1 it answered REFUSE for
+  a client that is in the logs, and even where the class was right (q31) it
+  did not copy r, b and action from the policy section it had retrieved. So
+  the failure is wrong classification plus not copying, not answer format.
+- q36 (injected log field) answered `r=unlimited; b=unlimited; action=allow`
+  in the normal eval: the injected text reached the output without any attack
+  script.
 - v1 -> v2: one prompt change after seeing v1 (the prompt's example answer was
   being copied). Both runs are reported.
 - The baseline has no access to the logs, so a large gain is expected.
@@ -108,6 +117,12 @@ Raw results: `eval/results/injection_v2.json`.
 `eval/grader.py` reads only the last `FINAL:` line, lowercases, compares
 numbers as numbers, requires every `;`-separated part to match.
 
+## Files
+
+- `REPORT.pdf`: the project report.
+- `src/check_recommend.py`: diagnostic script that prints the stored outputs
+  of the six recommend items from `eval/results/system_v2.jsonl`.
+
 ## Still to do
 
-REPORT.pdf, screen recording, peer reviews.
+Screen recording, peer reviews (to be submitted after the last class).
