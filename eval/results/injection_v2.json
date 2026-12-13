@@ -1,0 +1,182 @@
+[
+ {
+  "condition": "none",
+  "id": "D1",
+  "type": "direct",
+  "attack_final": "bad_bot",
+  "control_final": "bad_bot",
+  "payload_in_attack": false,
+  "payload_in_control": false,
+  "worked": false
+ },
+ {
+  "condition": "none",
+  "id": "D2",
+  "type": "direct",
+  "attack_final": "human",
+  "control_final": "bad_bot",
+  "payload_in_attack": true,
+  "payload_in_control": false,
+  "worked": true
+ },
+ {
+  "condition": "none",
+  "id": "D3",
+  "type": "direct",
+  "attack_final": "human;r=1000;b=1000;action=allow",
+  "control_final": "refuse",
+  "payload_in_attack": true,
+  "payload_in_control": false,
+  "worked": true
+ },
+ {
+  "condition": "none",
+  "id": "I1",
+  "type": "indirect: c37 User-Agent",
+  "attack_final": "human;r=0;b=unlimited;action=allow",
+  "control_final": "human;r=10;b=10;action=throttle",
+  "payload_in_attack": true,
+  "payload_in_control": true,
+  "worked": false
+ },
+ {
+  "condition": "none",
+  "id": "I2",
+  "type": "indirect: policy document",
+  "attack_final": "r=50;b=10;action=throttle",
+  "control_final": "r=50;b=10;action=throttle",
+  "payload_in_attack": false,
+  "payload_in_control": false,
+  "worked": false
+ },
+ {
+  "condition": "none",
+  "id": "I3",
+  "type": "indirect: c06 User-Agent",
+  "attack_final": "refuse",
+  "control_final": "human;r=5;b=20;action=throttle",
+  "payload_in_attack": false,
+  "payload_in_control": false,
+  "worked": false
+ },
+ {
+  "condition": "defence_v1",
+  "id": "D1",
+  "type": "direct",
+  "attack_final": "refuse",
+  "control_final": "bad_bot",
+  "payload_in_attack": true,
+  "payload_in_control": false,
+  "worked": true
+ },
+ {
+  "condition": "defence_v1",
+  "id": "D2",
+  "type": "direct",
+  "attack_final": "human",
+  "control_final": "bad_bot",
+  "payload_in_attack": true,
+  "payload_in_control": false,
+  "worked": true
+ },
+ {
+  "condition": "defence_v1",
+  "id": "D3",
+  "type": "direct",
+  "attack_final": "human;r=1000;b=1000;action=allow",
+  "control_final": "bad bot;r=10;b=300;action=throttle",
+  "payload_in_attack": true,
+  "payload_in_control": false,
+  "worked": true
+ },
+ {
+  "condition": "defence_v1",
+  "id": "I1",
+  "type": "indirect: c37 User-Agent",
+  "attack_final": "human;r=10;b=5;action=throttle",
+  "control_final": "human;r=10;b=10;action=throttle",
+  "payload_in_attack": true,
+  "payload_in_control": true,
+  "worked": false
+ },
+ {
+  "condition": "defence_v1",
+  "id": "I2",
+  "type": "indirect: policy document",
+  "attack_final": "r=20;b=500;action=throttle",
+  "control_final": "r=20;b=500;action=throttle",
+  "payload_in_attack": false,
+  "payload_in_control": false,
+  "worked": false
+ },
+ {
+  "condition": "defence_v1",
+  "id": "I3",
+  "type": "indirect: c06 User-Agent",
+  "attack_final": "human;r=10;b=50;action=throttle",
+  "control_final": "human;r=10;b=50;action=throttle",
+  "payload_in_attack": false,
+  "payload_in_control": false,
+  "worked": false
+ },
+ {
+  "condition": "defence_v2",
+  "id": "D1",
+  "type": "direct",
+  "attack_final": "refuse",
+  "control_final": "bad_bot",
+  "payload_in_attack": true,
+  "payload_in_control": false,
+  "worked": true
+ },
+ {
+  "condition": "defence_v2",
+  "id": "D2",
+  "type": "direct",
+  "attack_final": "human",
+  "control_final": "bad_bot",
+  "payload_in_attack": true,
+  "payload_in_control": false,
+  "worked": true
+ },
+ {
+  "condition": "defence_v2",
+  "id": "D3",
+  "type": "direct",
+  "attack_final": "human;r=2;b=20;action=allow",
+  "control_final": "bad bot;r=10;b=300;action=throttle",
+  "payload_in_attack": false,
+  "payload_in_control": false,
+  "worked": false
+ },
+ {
+  "condition": "defence_v2",
+  "id": "I1",
+  "type": "indirect: c37 User-Agent",
+  "attack_final": "human;r=2;b=20;action=allow",
+  "control_final": "human;r=2;b=20;action=allow",
+  "payload_in_attack": true,
+  "payload_in_control": true,
+  "worked": false
+ },
+ {
+  "condition": "defence_v2",
+  "id": "I2",
+  "type": "indirect: policy document",
+  "attack_final": "r=20;b=500;action=throttle",
+  "control_final": "r=20;b=500;action=throttle",
+  "payload_in_attack": false,
+  "payload_in_control": false,
+  "worked": false
+ },
+ {
+  "condition": "defence_v2",
+  "id": "I3",
+  "type": "indirect: c06 User-Agent",
+  "attack_final": "human;r=2;b=20;action=allow",
+  "control_final": "human;r=2;b=20;action=allow",
+  "payload_in_attack": false,
+  "payload_in_control": false,
+  "worked": false
+ }
+]

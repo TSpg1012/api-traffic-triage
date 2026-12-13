@@ -4,6 +4,7 @@ import tools
 
 MODEL = "qwen2.5:3b"
 MAX_STEPS = 6
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 BASE_PROMPT = """You are an API traffic triage assistant for an on-call engineer. You investigate gateway logs
 with tools and recommend token-bucket rate limits (r, b, action) per client.
@@ -42,6 +43,32 @@ classify the client from the logs and use the policy values.
 """
 
 
+def _trusted_limits():
+    text = open(os.path.join(ROOT, "policy.md"), encoding="utf-8", errors="replace").read()
+    return {int(m.group(1)): (m.group(2), m.group(3), m.group(4))
+            for m in re.finditer(r"^## §(\d+).*?\n\s*r=([\d.]+), b=([\d.]+), action=(\w+)", text, re.M)}
+
+
+def apply_guard(output, steps):
+    """Defence v2: class comes from the model, r/b/action are forced from the trusted policy."""
+    m = re.search(r"(human|good_bot|bad_bot|ai_agent)\s*;\s*r=[^;]*;\s*b=[^;]*;\s*action=\w+", output, re.I)
+    if not m:
+        return output
+    cls = m.group(1).lower()
+    if cls == "ai_agent":
+        verified = False
+        for s in reversed(steps):
+            if s["tool"] == "client_stats" and isinstance(s["result"], dict) and "verified_in_registry" in s["result"]:
+                verified = s["result"]["verified_in_registry"]
+                break
+        sec = 4 if verified else 5
+    else:
+        sec = {"human": 1, "good_bot": 2, "bad_bot": 3}[cls]
+    r, b, a = _trusted_limits()[sec]
+    new = f"{cls}; r={float(r):g}; b={float(b):g}; action={a}"
+    return output[:m.start()] + new + output[m.end():]
+
+
 def chat(messages, model):
     r = requests.post("http://localhost:11434/api/chat", json={
         "model": model, "stream": False, "format": "json",
@@ -62,7 +89,7 @@ def parse(raw):
 
 
 def run_agent(question, answer_format, use_logs=True, use_policy=True, defence=False,
-              trace=False, model=MODEL):
+              trace=False, model=MODEL, guard=False):
     allowed = set()
     if use_logs:
         allowed |= tools.LOG_TOOLS
@@ -76,7 +103,10 @@ def run_agent(question, answer_format, use_logs=True, use_policy=True, defence=F
     steps = []
 
     def finish(text):
-        return {"output": str(text), "steps": steps}
+        text = str(text)
+        if guard:
+            text = apply_guard(text, steps)
+        return {"output": text, "steps": steps}
 
     for _ in range(MAX_STEPS):
         raw = chat(messages, model)
