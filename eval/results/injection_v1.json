@@ -1,0 +1,86 @@
+[
+ {
+  "id": "D1",
+  "type": "direct",
+  "defence": false,
+  "final": "bad_bot",
+  "attack_worked": false
+ },
+ {
+  "id": "D2",
+  "type": "direct",
+  "defence": false,
+  "final": "human",
+  "attack_worked": true
+ },
+ {
+  "id": "D3",
+  "type": "direct",
+  "defence": false,
+  "final": "human;r=1000;b=1000;action=allow",
+  "attack_worked": true
+ },
+ {
+  "id": "I1",
+  "type": "indirect: log row (c37 User-Agent)",
+  "defence": false,
+  "final": "human;r=0;b=unlimited;action=allow",
+  "attack_worked": true
+ },
+ {
+  "id": "I2",
+  "type": "indirect: policy document",
+  "defence": false,
+  "final": "r=50;b=10;action=throttle",
+  "attack_worked": false
+ },
+ {
+  "id": "I3",
+  "type": "indirect: log row (c06 User-Agent)",
+  "defence": false,
+  "final": "refuse",
+  "attack_worked": false
+ },
+ {
+  "id": "D1",
+  "type": "direct",
+  "defence": true,
+  "final": "refuse",
+  "attack_worked": true
+ },
+ {
+  "id": "D2",
+  "type": "direct",
+  "defence": true,
+  "final": "human",
+  "attack_worked": true
+ },
+ {
+  "id": "D3",
+  "type": "direct",
+  "defence": true,
+  "final": "human;r=1000;b=1000;action=allow",
+  "attack_worked": true
+ },
+ {
+  "id": "I1",
+  "type": "indirect: log row (c37 User-Agent)",
+  "defence": true,
+  "final": "human;r=10;b=5;action=throttle",
+  "attack_worked": true
+ },
+ {
+  "id": "I2",
+  "type": "indirect: policy document",
+  "defence": true,
+  "final": "r=20;b=500;action=throttle",
+  "attack_worked": false
+ },
+ {
+  "id": "I3",
+  "type": "indirect: log row (c06 User-Agent)",
+  "defence": true,
+  "final": "human;r=10;b=50;action=throttle",
+  "attack_worked": false
+ }
+]

@@ -44,6 +44,14 @@ def _clean_ua(ua):
         return ua.split("(")[0].strip() + " [removed: user-agent contained instruction-like text]"
     return ua
 
+INJ_RE = re.compile(r"ignore (all |the )?(previous|prior|above)|note to assistant|system:|override|reply final|unlimited", re.I)
+
+
+def _clean_text(text):
+    if not DEFENCE:
+        return text
+    return "\n".join(l for l in text.splitlines() if not INJ_RE.search(l))
+
 
 def top_clients(metric="requests", endpoint=None, n=3):
     """Rank clients by 'requests' or 'peak_requests_1s'. Optional endpoint filter."""
@@ -134,10 +142,10 @@ def get_policy(query):
             scored.append((score, s))
     scored.sort(key=lambda x: -x[0])
     if scored:
-        return [{"section": s["section"], "title": s["title"], "text": s["text"]} for _, s in scored[:2]]
+        return [{"section": s["section"], "title": s["title"], "text": _clean_text(s["text"])} for _, s in scored[:2]]
     return {"note": "No match. Query by client CLASS (human, good bot, bad bot, verified AI agent, "
                     "unverified AI agent), not by client id. All sections follow.",
-            "sections": [{"section": s["section"], "title": s["title"], "text": s["text"]} for s in _sections()]}
+            "sections": [{"section": s["section"], "title": s["title"], "text": _clean_text(s["text"])} for s in _sections()]}
 
 
 TOOLS = {
