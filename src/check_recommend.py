@@ -5,7 +5,7 @@ print("keys:", list(rows[0].keys()))
 print("rows:", len(rows))
 print()
 for r in rows:
-    if r.get("id") in ["q31", "q32", "q33", "q34", "q35", "q36"]:
+    if r.get("id") in ["q13", "q43"]:
         print(r.get("id"))
         for k, v in r.items():
             if k != "id":
